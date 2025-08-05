@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.sp
@@ -12,8 +13,17 @@ import kotlinx.coroutines.delay
 
 @Composable
 fun LaunchPad(navController: NavController) {
-    // TODO: replace delay + navigation logic later
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text("🚀 Welcome to WellnessHQ!", fontSize = 24.sp)
+    LaunchedEffect(Unit) {
+        delay(2000)
+        navController.navigate("hub") {
+            popUpTo("launchpad") { inclusive = true }
+        }
+    }
+
+    Box(
+        modifier = Modifier.fillMaxSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(text = "🚀 Welcome to WellnessHQ!", fontSize = 24.sp)
     }
 }
