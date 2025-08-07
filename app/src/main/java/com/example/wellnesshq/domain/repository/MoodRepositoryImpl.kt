@@ -1,9 +1,8 @@
-package com.example.wellnesshq.data.repository
+package com.example.wellnesshq.domain.repository
 
 import com.example.wellnesshq.data.local.dao.MoodDao
 import com.example.wellnesshq.data.local.entity.MoodEntity
 import com.example.wellnesshq.domain.model.MoodEntry
-import com.example.wellnesshq.domain.repository.MoodRepository
 import javax.inject.Inject
 
 class MoodRepositoryImpl @Inject constructor(

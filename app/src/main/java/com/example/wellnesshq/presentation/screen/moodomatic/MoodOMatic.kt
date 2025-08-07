@@ -1,4 +1,3 @@
-// File: app/src/main/java/com/example/wellnesshq/presentation/screen/moodomatic/MoodOMatic.kt
 package com.example.wellnesshq.presentation.screen.moodomatic
 
 import androidx.compose.foundation.border
@@ -23,10 +22,14 @@ fun MoodOMatic(
     viewModel: MoodOMaticViewModel = viewModel()
 ) {
     val entries by viewModel.entries.collectAsState()
+    val loading by viewModel.loading.collectAsState()
+    val error by viewModel.error.collectAsState()
+    val success by viewModel.success.collectAsState()
+
     var selectedMood by remember { mutableStateOf<String?>(null) }
     var note by remember { mutableStateOf("") }
 
-    val emojis = listOf("😊","😔","😡","😱","🤗")
+    val emojis = listOf("😊", "😔", "😡", "😱", "🤗")
 
     Column(
         modifier = Modifier
@@ -35,6 +38,20 @@ fun MoodOMatic(
     ) {
         Text("😊 Mood-o-Matic", fontSize = 28.sp)
         Spacer(Modifier.height(16.dp))
+
+        if (loading) {
+            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        }
+
+        if (error != null) {
+            Text("Error: $error", color = MaterialTheme.colorScheme.error)
+            Spacer(Modifier.height(8.dp))
+        }
+
+        if (success == true) {
+            Text("✅ Mood logged!", color = Color(0xFF4CAF50))
+            Spacer(Modifier.height(8.dp))
+        }
 
         Text("Select your mood:", fontSize = 18.sp)
         Row(Modifier.padding(vertical = 8.dp)) {
@@ -61,6 +78,7 @@ fun MoodOMatic(
             modifier = Modifier.fillMaxWidth()
         )
         Spacer(Modifier.height(8.dp))
+
         Button(
             onClick = {
                 selectedMood?.let {
@@ -69,7 +87,7 @@ fun MoodOMatic(
                     note = ""
                 }
             },
-            enabled = selectedMood != null,
+            enabled = selectedMood != null && !loading,
             modifier = Modifier.align(Alignment.End)
         ) {
             Text("Log Mood")

@@ -8,9 +8,10 @@ import com.example.wellnesshq.data.local.entity.MoodEntity
 
 @Dao
 interface MoodDao {
-    @Insert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMood(mood: MoodEntity)
 
     @Query("SELECT * FROM mood_entries WHERE date = :date")
     suspend fun getMoodByDate(date: String): List<MoodEntity>
+
 }
