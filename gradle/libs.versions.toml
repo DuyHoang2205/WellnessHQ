@@ -1,48 +1,62 @@
 [versions]
-agp = "8.10.1"
-kotlin = "1.8.22"
-coreKtx = "1.16.0"
-junit = "4.13.2"
-junitVersion = "1.2.1"
-espressoCore = "3.6.1"
-lifecycleRuntimeKtx = "2.6.1"
-activityCompose = "1.10.1"
-composeBom = "2024.09.00"
-navigationRuntimeAndroid = "2.9.3"
-navigationComposeAndroid = "2.9.3"
+agp               = "8.6.1"
+espressoCoreVersion = "3.7.0"
+kotlin            = "1.9.21"
+composeBom        = "2024.05.00"
+composeCompiler   = "1.5.6"
+retrofit2KotlinxSerializationConverter = "0.8.0"
+room              = "2.7.2"
+retrofit          = "2.11.0"
+okhttp            = "4.11.0"
+serialization     = "1.6.3"
+navigation        = "2.7.7"
+lifecycle         = "2.6.1"
+activityCompose   = "1.8.0"
 playServicesLocation = "21.3.0"
-roomCommonJvm = "2.7.2"
-roomRuntimeAndroid = "2.7.2"
-
-[libraries]
-androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
-junit = { group = "junit", name = "junit", version.ref = "junit" }
-androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
-androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
-androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
-androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
-androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
-androidx-ui = { group = "androidx.compose.ui", name = "ui" }
-androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
-androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
-androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
-androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
-androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
-androidx-navigation-runtime-android = { group = "androidx.navigation", name = "navigation-runtime-android", version.ref = "navigationRuntimeAndroid" }
-androidx-navigation-compose-android = { group = "androidx.navigation", name = "navigation-compose-android", version.ref = "navigationComposeAndroid" }
-androidx-room-common-jvm = { group = "androidx.room", name = "room-common-jvm", version.ref = "roomCommonJvm" }
-androidx-room-runtime-android = { group = "androidx.room", name = "room-runtime-android", version.ref = "roomRuntimeAndroid" }
-
-play-services-location = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
-serialization-json     = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.6.3" }
-retrofit2              = { module = "com.squareup.retrofit2:retrofit", version = "2.11.0" }
-retrofit2-serializer   = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version = "0.8.0" }
-okhttp3                = { module = "com.squareup.okhttp3:okhttp", version = "4.11.0" }
+junit             = "4.13.2"
+junitAndroid      = "1.2.1"
+espressoCore      = "3.6.1"
 
 [plugins]
-android-application  = { id = "com.android.application", version = "8.6.1" }
-kotlin-android       = { id = "org.jetbrains.kotlin.android",            version.ref = "kotlin" }
-kotlin-kapt          = { id = "org.jetbrains.kotlin.kapt",               version.ref = "kotlin" }
-kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization",version.ref = "kotlin" }
+androidApplication      = { id = "com.android.application",           version = "8.6.1" }
+kotlinAndroid           = { id = "org.jetbrains.kotlin.android",      version.ref = "kotlin" }
+kotlinKapt              = { id = "org.jetbrains.kotlin.kapt",         version.ref = "kotlin" }
+kotlinSerialization     = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+
+[libraries]
+androidx-espresso-core-v370 = { module = "androidx.test.espresso:espresso-core", version.ref = "espressoCoreVersion" }
+androidxCoreKtx               = { module = "androidx.core:core-ktx",                  version = "1.9.0" }
+androidxLifecycleRuntimeKtx   = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidxActivityCompose       = { module = "androidx.activity:activity-compose",        version.ref = "activityCompose" }
+
+androidxComposeBom            = { module = "androidx.compose:compose-bom",             version.ref = "composeBom" }
+androidxUi                    = { module = "androidx.compose.ui:ui",                   version.ref = "composeCompiler" }
+androidxUiGraphics            = { module = "androidx.compose.ui:ui-graphics",           version.ref = "composeCompiler" }
+androidxUiToolingPreview      = { module = "androidx.compose.ui:ui-tooling-preview",    version.ref = "composeCompiler" }
+androidxMaterial3             = { module = "androidx.compose.material3:material3",      version = "1.1.1" }
+
+androidxNavigationRuntimeKtx  = { module = "androidx.navigation:navigation-runtime-ktx", version.ref = "navigation" }
+androidxNavigationCompose     = { module = "androidx.navigation:navigation-compose",     version.ref = "navigation" }
+
+androidxRoomRuntime           = { module = "androidx.room:room-runtime",               version.ref = "room" }
+androidxRoomKtx               = { module = "androidx.room:room-ktx",                   version.ref = "room" }
+androidxRoomCompiler          = { module = "androidx.room:room-compiler",              version.ref = "room" }
+
+retrofit2-kotlinx-serialization-converter-v080 = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version.ref = "retrofit2KotlinxSerializationConverter" }
+serializationJson             = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+retrofit2                     = { module = "com.squareup.retrofit2:retrofit",        version.ref = "retrofit" }
+retrofit2Converter            = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version.ref = "retrofit" }
+retrofit2-serializer = { module = "com.jakewharton.retrofit:retrofit2-kotlinx-serialization-converter", version.ref = "retrofit" }
+androidx-espresso-core    = { group = "androidx.test.espresso",                 name = "espresso-core", version.ref = "espressoCore" }
+okhttp3                       = { module = "com.squareup.okhttp3:okhttp",            version.ref = "okhttp" }
+
+playServicesLocation          = { module = "com.google.android.gms:play-services-location", version.ref = "playServicesLocation" }
+
+androidx-ui-test-junit4   = { group = "androidx.compose.ui",                    name = "ui-test-junit4",    version.ref = "composeCompiler" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui",                    name = "ui-test-manifest",  version.ref = "composeCompiler" }
+
+junit                         = { module = "junit:junit",                             version.ref = "junit" }
+androidxJunit                 = { module = "androidx.test.ext:junit",                 version.ref = "junitAndroid" }
+ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 

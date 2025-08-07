@@ -21,4 +21,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "WellnessHQ"
 include(":app")
- 
