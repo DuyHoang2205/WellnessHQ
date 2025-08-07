@@ -6,9 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.example.wellnesshq.presentation.screen.geosense.GeoSense
 import com.example.wellnesshq.presentation.screen.habithustle.HabitHustle
 import com.example.wellnesshq.presentation.screen.launchpad.LaunchPad
 import com.example.wellnesshq.presentation.screen.moodomatic.MoodOMatic
@@ -32,14 +34,12 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun WellnessHQApp() {
     val navController = rememberNavController()
-    NavHost(
-        navController = navController,
-        startDestination = "launchpad"
-    ) {
+    NavHost(navController, startDestination = "launchpad") {
         composable("launchpad") { LaunchPad(navController) }
         composable("hub")       { WellnessHQ(navController) }
         composable("hustle")    { HabitHustle(navController) }
         composable("vibe")      { MoodOMatic(navController) }
-        composable("pep")       { PepTalkCentral() }
+        composable("pep")       { PepTalkCentral(navController) }
+        composable("geo")       { GeoSense(navController) }          // ← pass navController
     }
 }

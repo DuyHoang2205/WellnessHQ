@@ -11,15 +11,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import com.example.wellnesshq.domain.model.Quote
+import com.example.wellnesshq.presentation.ui.components.MemeCardButton
 
 @Composable
 fun PepTalkCentral(
+    navController: NavController,
     viewModel: PepTalkCentralViewModel = viewModel()
 ) {
-    val quotes = viewModel.quotes.collectAsState().value
-    val loading = viewModel.loading.collectAsState().value
-    val errorMsg = viewModel.error.collectAsState().value
+    val quotes    = viewModel.quotes.collectAsState().value
+    val loading   = viewModel.loading.collectAsState().value
+    val errorMsg  = viewModel.error.collectAsState().value
 
     Column(
         modifier = Modifier
@@ -31,13 +34,11 @@ fun PepTalkCentral(
 
         when {
             loading -> Box(
-                Modifier
-                    .fillMaxSize(),
+                Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator()
             }
-
             errorMsg != null -> Column(
                 Modifier.fillMaxSize(),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -49,7 +50,6 @@ fun PepTalkCentral(
                     Text("Retry")
                 }
             }
-
             else -> LazyColumn {
                 items(quotes) { quote ->
                     Card(
@@ -73,6 +73,11 @@ fun PepTalkCentral(
                     }
                 }
             }
+        }
+
+        Spacer(Modifier.height(24.dp))
+        MemeCardButton("📍 GeoSense") {
+            navController.navigate("geo")
         }
     }
 }
