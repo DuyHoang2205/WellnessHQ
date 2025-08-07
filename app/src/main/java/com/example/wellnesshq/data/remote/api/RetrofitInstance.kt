@@ -9,11 +9,11 @@ object RetrofitInstance {
     private val json = Json { ignoreUnknownKeys = true }
     private val contentType = "application/json".toMediaType()
 
-    val api: QuoteApi by lazy {
+    val api: QuotesApi by lazy {
         Retrofit.Builder()
-            .baseUrl("https://zenquotes.io")
-            .addConverterFactory(json.asConverterFactory(contentType))
+            .baseUrl("https://zenquotes.io/api/")
+            .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
             .build()
-            .create(QuoteApi::class.java)
+            .create(QuotesApi::class.java)
     }
 }

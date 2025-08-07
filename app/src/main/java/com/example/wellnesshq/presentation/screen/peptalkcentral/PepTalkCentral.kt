@@ -4,80 +4,63 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.wellnesshq.domain.model.Quote
-import com.example.wellnesshq.presentation.ui.components.MemeCardButton
+import com.example.wellnesshq.ui.components.MemeCardButton
 
 @Composable
 fun PepTalkCentral(
-    navController: NavController,
+    navController: NavHostController,
     viewModel: PepTalkCentralViewModel = viewModel()
 ) {
-    val quotes    = viewModel.quotes.collectAsState().value
-    val loading   = viewModel.loading.collectAsState().value
-    val errorMsg  = viewModel.error.collectAsState().value
+    val quotes  by viewModel.quotes.collectAsState()
+    val loading by viewModel.loading.collectAsState()
+    val error   by viewModel.error.collectAsState()
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp)
+        Modifier.fillMaxSize().padding(24.dp)
     ) {
-        Text("💬 PepTalk Central", fontSize = 28.sp)
+        Text("💬 PepTalk Central", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(16.dp))
 
         when {
-            loading -> Box(
-                Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
-            }
-            errorMsg != null -> Column(
-                Modifier.fillMaxSize(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text("Error loading quotes", color = MaterialTheme.colorScheme.error)
-                Spacer(Modifier.height(8.dp))
-                Button(onClick = { viewModel.fetch() }) {
-                    Text("Retry")
+            loading ->
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
                 }
-            }
-            else -> LazyColumn {
-                items(quotes) { quote ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp)
-                    ) {
-                        Column(Modifier.padding(16.dp)) {
-                            Text(
-                                text = quote.text,
-                                fontSize = 18.sp,
-                                style = MaterialTheme.typography.bodyMedium
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            Text(
-                                text = "- ${quote.author}",
-                                fontSize = 14.sp,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
+            error != null ->
+                Column(
+                    Modifier.fillMaxSize(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text("Error: $error", color = MaterialTheme.colorScheme.error)
+                    Spacer(Modifier.height(8.dp))
+                    Button({ viewModel.fetch() }) { Text("Retry") }
                 }
-            }
+            else ->
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(quotes) { q -> QuoteCard(q) }
+                }
         }
 
         Spacer(Modifier.height(24.dp))
-        MemeCardButton("📍 GeoSense") {
-            navController.navigate("geo")
+        MemeCardButton("📍 GeoSense") { navController.navigate("geo") }
+    }
+}
+
+@Composable
+private fun QuoteCard(q: Quote) {
+    Card(Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp)) {
+            Text(q.text, style = MaterialTheme.typography.bodyLarge)
+            Spacer(Modifier.height(8.dp))
+            Text("- ${q.author}", style = MaterialTheme.typography.bodySmall)
         }
     }
 }

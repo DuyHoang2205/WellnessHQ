@@ -8,7 +8,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
-import com.example.wellnesshq.presentation.ui.components.MemeCardButton
+import com.example.wellnesshq.presentation.navigation.Screen
+import com.example.wellnesshq.ui.components.MemeCardButton
 
 @Composable
 fun WellnessHQ(navController: NavController) {
@@ -21,8 +22,8 @@ fun WellnessHQ(navController: NavController) {
         Text("🏠 Wellness HQ", fontSize = 28.sp)
         Spacer(Modifier.height(16.dp))
 
-        MemeCardButton("💧 Habit Hustle")     { navController.navigate("hustle") }
-        MemeCardButton("😊 Mood-o-Matic")    { navController.navigate("vibe") }
-        MemeCardButton("💬 PepTalk Central") { navController.navigate("pep") }
+        MemeCardButton("💧 Habit Hustle")     { navController.navigate(Screen.Hustle.route) }
+        MemeCardButton("😊 Mood-o-Matic")    { navController.navigate(Screen.Vibe.route) }
+        MemeCardButton("💬 PepTalk Central") { navController.navigate(Screen.Pep.route) }
     }
 }

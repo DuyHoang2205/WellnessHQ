@@ -1,12 +1,15 @@
-package com.example.wellnesshq.data.repository
+package com.example.wellnesshq.domain.repository
 
-import com.example.wellnesshq.data.remote.api.QuoteApi
+import com.example.wellnesshq.data.remote.api.QuotesApi
 import com.example.wellnesshq.domain.model.Quote
-import com.example.wellnesshq.domain.repository.QuoteRepository
 
 class QuoteRepositoryImpl(
-    private val api: QuoteApi
+    private val api: QuotesApi
 ) : QuoteRepository {
-    override suspend fun getQuotes(): List<Quote> =
-        api.getQuotes().map { Quote(text = it.q, author = it.a) }
+
+    override suspend fun getQuotes(): List<Quote> {
+        return api.getRandomQuotes().map {
+            Quote(text = it.text, author = it.author)
+        }
+    }
 }

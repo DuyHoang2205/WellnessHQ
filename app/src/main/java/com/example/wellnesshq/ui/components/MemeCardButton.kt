@@ -1,4 +1,4 @@
-package com.example.wellnesshq.presentation.ui.components
+package com.example.wellnesshq.ui.components
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
