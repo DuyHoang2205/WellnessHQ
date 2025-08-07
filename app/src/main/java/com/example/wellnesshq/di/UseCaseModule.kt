@@ -2,7 +2,7 @@ package com.example.wellnesshq.di
 
 import com.example.wellnesshq.domain.repository.MoodRepository
 import com.example.wellnesshq.domain.usecase.AddMoodUseCase
-import com.example.wellnesshq.domain.usecase.GetAllMoodsUseCase
+import com.example.wellnesshq.domain.usecase.GetMoodsByDateUseCase
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -23,5 +23,5 @@ object UseCaseModule {
     @Singleton
     fun provideGetAllMoodsUseCase(
         repo: MoodRepository
-    ): GetAllMoodsUseCase = GetAllMoodsUseCase(repo)
+    ): GetMoodsByDateUseCase = GetMoodsByDateUseCase(repo)
 }

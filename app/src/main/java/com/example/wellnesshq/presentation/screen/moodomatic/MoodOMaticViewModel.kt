@@ -4,7 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.wellnesshq.domain.model.MoodEntry
 import com.example.wellnesshq.domain.usecase.AddMoodUseCase
-import com.example.wellnesshq.domain.usecase.GetAllMoodsUseCase
+import com.example.wellnesshq.domain.usecase.GetMoodsByDateUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,7 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MoodOMaticViewModel @Inject constructor(
-    private val getAll: GetAllMoodsUseCase,
+    private val getAll: GetMoodsByDateUseCase,
     private val addMood: AddMoodUseCase
 ) : ViewModel() {
 
