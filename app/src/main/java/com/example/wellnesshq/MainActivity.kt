@@ -40,6 +40,6 @@ fun WellnessHQApp() {
         composable("hub")       { WellnessHQ(navController) }
         composable("hustle")    { HabitHustle(navController) }
         composable("vibe")      { MoodOMatic(navController) }
-        composable("pep")       { PepTalkCentral(navController) }
+        composable("pep")       { PepTalkCentral() }
     }
 }
