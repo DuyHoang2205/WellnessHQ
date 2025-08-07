@@ -14,8 +14,4 @@ import com.example.wellnesshq.data.local.entity.MoodEntity
 abstract class AppDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
     abstract fun moodDao(): MoodDao
-
-    companion object {
-        @Volatile private var instance: AppDatabase? = null
-    }
 }

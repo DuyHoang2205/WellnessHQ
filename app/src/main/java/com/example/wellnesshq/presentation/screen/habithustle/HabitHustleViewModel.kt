@@ -1,32 +1,31 @@
 package com.example.wellnesshq.presentation.screen.habithustle
 
-import android.app.Application
-import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.wellnesshq.data.local.db.AppDatabase
-import com.example.wellnesshq.data.repository.HabitRepositoryImpl
 import com.example.wellnesshq.domain.model.Habit
 import com.example.wellnesshq.domain.usecase.AddHabitUseCase
 import com.example.wellnesshq.domain.usecase.GetHabitsUseCase
 import com.example.wellnesshq.domain.usecase.ToggleHabitCompleteUseCase
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import javax.inject.Inject
 
-class HabitHustleViewModel(application: Application) : AndroidViewModel(application) {
-    private val dao = AppDatabase.getInstance(application).habitDao()
-    private val repository = HabitRepositoryImpl(dao)
-    private val getHabits = GetHabitsUseCase(repository)
-    private val addHabit = AddHabitUseCase(repository)
-    private val toggleComplete = ToggleHabitCompleteUseCase(repository)
+@HiltViewModel
+class HabitHustleViewModel @Inject constructor(
+    private val getHabits: GetHabitsUseCase,
+    private val addHabit: AddHabitUseCase,
+    private val toggleComplete: ToggleHabitCompleteUseCase
+) : ViewModel() {
 
     private val _habits = MutableStateFlow<List<Habit>>(emptyList())
     val habits: StateFlow<List<Habit>> = _habits
 
-    private val formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd")
-    private val today: String = LocalDate.now().format(formatter)
+    private val today: String
+        get() = java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.getDefault()).format(java.util.Date())
 
     init {
         loadHabits()
