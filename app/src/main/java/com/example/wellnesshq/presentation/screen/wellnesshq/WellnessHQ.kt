@@ -7,12 +7,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.wellnesshq.presentation.navigation.Screen
 import com.example.wellnesshq.ui.components.MemeCardButton
 
 @Composable
-fun WellnessHQ(navController: NavController) {
+fun WellnessHQ(navController: NavHostController, viewModel: WellnessHQViewModel = hiltViewModel()) {
     Column(
         modifier = Modifier
             .fillMaxSize()

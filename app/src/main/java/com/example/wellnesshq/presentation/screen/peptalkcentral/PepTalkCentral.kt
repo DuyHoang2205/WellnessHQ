@@ -15,6 +15,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.wellnesshq.domain.model.Quote
@@ -22,10 +23,7 @@ import com.example.wellnesshq.ui.components.MemeCardButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PepTalkCentral(
-    navController: NavHostController,
-    viewModel: PepTalkCentralViewModel = viewModel()
-) {
+fun PepTalkCentral(navController: NavHostController, viewModel: PepTalkCentralViewModel = hiltViewModel()){
     val quotes by viewModel.quotes.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()

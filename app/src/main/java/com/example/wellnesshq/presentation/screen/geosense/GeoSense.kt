@@ -11,13 +11,11 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 
 @SuppressLint("MissingPermission")
 @Composable
-fun GeoSense(
-//    navController: NavController,
-    viewModel: GeoSenseViewModel = hiltViewModel()
-) {
+fun GeoSense(navController: NavHostController, viewModel: GeoSenseViewModel = hiltViewModel()) {
     val location by viewModel.loc.collectAsState()
     val loading by viewModel.loading.collectAsState()
 

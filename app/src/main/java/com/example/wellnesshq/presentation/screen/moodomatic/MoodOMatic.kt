@@ -12,15 +12,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Color
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.example.wellnesshq.domain.model.MoodEntry
 
 @Composable
-fun MoodOMatic(
-    navController: NavController,
-    viewModel: MoodOMaticViewModel = viewModel()
-) {
+fun MoodOMatic(navController: NavHostController, viewModel: MoodOMaticViewModel = hiltViewModel()) {
     val entries by viewModel.entries.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()

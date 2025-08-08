@@ -14,13 +14,11 @@ import androidx.navigation.NavController
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
 
 
 @Composable
-fun HabitHustle(
-//    navController: NavController,
-    viewModel: HabitHustleViewModel = hiltViewModel()
-) {
+fun HabitHustle(navController: NavHostController, viewModel: HabitHustleViewModel = hiltViewModel()) {
     val habits by viewModel.habits.collectAsState()
     var newHabit by remember { mutableStateOf("") }
 

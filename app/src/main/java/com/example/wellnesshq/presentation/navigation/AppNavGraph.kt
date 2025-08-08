@@ -6,6 +6,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.wellnesshq.presentation.screen.geosense.GeoSense
 import com.example.wellnesshq.presentation.screen.habithustle.HabitHustle
+import com.example.wellnesshq.presentation.screen.habithustle.HabitHustleViewModel
 import com.example.wellnesshq.presentation.screen.moodomatic.MoodOMatic
 import com.example.wellnesshq.presentation.screen.peptalkcentral.PepTalkCentral
 import com.example.wellnesshq.presentation.screen.wellnesshq.WellnessHQ
@@ -14,19 +15,19 @@ import com.example.wellnesshq.presentation.screen.wellnesshq.WellnessHQ
 fun AppNavGraph(navController: NavHostController) {
     NavHost(navController = navController, startDestination = "launchpad") {
         composable("launchpad") {
-            WellnessHQ(navController = navController)
+            WellnessHQ(navController)
         }
         composable("hustle") {
-            HabitHustle(navController = navController)
+            HabitHustle()
         }
         composable("vibe") {
-            MoodOMatic(navController = navController)
+            MoodOMatic(navController)
         }
         composable("pep") {
-            PepTalkCentral(navController = navController)
+            PepTalkCentral(navController)
         }
         composable("geo") {
-            GeoSense(navController = navController)
+            GeoSense()
         }
     }
 }

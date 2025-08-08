@@ -7,6 +7,7 @@ import androidx.room.PrimaryKey
 data class HabitEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val name: String,
-    val isCompleted: Boolean,
-    val date: String
+    val isCompleted: Boolean = false,
+    val date: String,
+    val source: String = "user" // "user" or "system"
 )

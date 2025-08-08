@@ -17,20 +17,18 @@ import javax.inject.Singleton
 abstract class RepositoryModule {
 
     @Binds
-    @Singleton
-    abstract fun bindHabitRepository(
-        impl: HabitRepositoryImpl
-    ): HabitRepository
-
-    @Binds
-    @Singleton
     abstract fun bindMoodRepository(
         impl: MoodRepositoryImpl
     ): MoodRepository
 
     @Binds
-    @Singleton
+    abstract fun bindHabitRepository(
+        impl: HabitRepositoryImpl
+    ): HabitRepository
+
+    @Binds
     abstract fun bindQuoteRepository(
         impl: QuoteRepositoryImpl
     ): QuoteRepository
 }
+
