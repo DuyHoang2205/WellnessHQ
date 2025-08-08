@@ -43,7 +43,7 @@ class MoodOMaticViewModel @Inject constructor(
             _loading.value = true
             _error.value = null
             try {
-                _entries.value = getAll()
+                _entries.value = getAll(formatter.format(Date()))
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {

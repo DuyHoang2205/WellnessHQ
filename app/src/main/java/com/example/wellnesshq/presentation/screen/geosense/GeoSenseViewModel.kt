@@ -1,10 +1,9 @@
 package com.example.wellnesshq.presentation.screen.geosense
 
-import android.annotation.SuppressLint
 import android.location.Location
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.android.gms.location.FusedLocationProviderClient
+import com.example.wellnesshq.domain.location.LocationClient
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +12,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class GeoSenseViewModel @Inject constructor(
-    private val fusedClient: FusedLocationProviderClient
+    private val locationClient: LocationClient
 ) : ViewModel() {
 
     private val _loc = MutableStateFlow<Location?>(null)
@@ -22,14 +21,10 @@ class GeoSenseViewModel @Inject constructor(
     private val _loading = MutableStateFlow(false)
     val loading: StateFlow<Boolean> = _loading
 
-    @SuppressLint("MissingPermission")
     fun fetchLocation() {
-        _loading.value = true
-        fusedClient.lastLocation.addOnSuccessListener { location ->
-            _loc.value = location
-            _loading.value = false
-        }.addOnFailureListener {
-            _loc.value = null
+        viewModelScope.launch {
+            _loading.value = true
+            _loc.value = locationClient.getLastKnownLocation()
             _loading.value = false
         }
     }
