@@ -16,14 +16,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavHostController
+import androidx.navigation.NavController
 import com.example.wellnesshq.domain.model.Quote
 import com.example.wellnesshq.ui.components.MemeCardButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PepTalkCentral(navController: NavHostController, viewModel: PepTalkCentralViewModel = hiltViewModel()){
+fun PepTalkCentral(
+    navController: NavController,
+    viewModel: PepTalkCentralViewModel = hiltViewModel()
+) {
     val quotes by viewModel.quotes.collectAsState()
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -33,39 +35,22 @@ fun PepTalkCentral(navController: NavHostController, viewModel: PepTalkCentralVi
             TopAppBar(
                 title = { Text("PepTalk Central", fontWeight = FontWeight.SemiBold) },
                 navigationIcon = {
-                    IconButton(onClick = { /* Open drawer or show toast */ }) {
-                        Icon(Icons.Default.Menu, contentDescription = "Menu")
-                    }
+                    IconButton(onClick = { /* no-op */ }) { Icon(Icons.Default.Menu, contentDescription = "Menu") }
                 },
                 actions = {
-                    IconButton(onClick = { viewModel.fetch() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh")
-                    }
+                    IconButton(onClick = { viewModel.fetch() }) { Icon(Icons.Default.Refresh, contentDescription = "Refresh") }
                 }
             )
         }
     ) { padding ->
         Column(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize()
-                .padding(24.dp)
+            modifier = Modifier.padding(padding).fillMaxSize().padding(24.dp)
         ) {
             when {
-                loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator()
-                }
-
-                error != null -> Box(
-                    Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
+                loading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                error != null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            "Failed to load quotes.",
-                            color = MaterialTheme.colorScheme.error,
-                            fontWeight = FontWeight.Bold
-                        )
+                        Text("Failed to load quotes.", color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.Bold)
                         Spacer(Modifier.height(8.dp))
                         Button(onClick = { viewModel.fetch() }) {
                             Icon(Icons.Default.Refresh, contentDescription = "Retry")
@@ -74,7 +59,6 @@ fun PepTalkCentral(navController: NavHostController, viewModel: PepTalkCentralVi
                         }
                     }
                 }
-
                 quotes.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Icon(
@@ -87,16 +71,13 @@ fun PepTalkCentral(navController: NavHostController, viewModel: PepTalkCentralVi
                         Text("No quotes available yet.", fontSize = 16.sp, color = Color.Gray)
                     }
                 }
-
                 else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(quotes) { q -> QuoteCard(q) }
                 }
             }
 
             Spacer(Modifier.height(24.dp))
-            MemeCardButton("📍 Go to GeoSense") {
-                navController.navigate("geo")
-            }
+            MemeCardButton("📍 Go to GeoSense") { navController.navigate("geo") }
         }
     }
 }
@@ -106,22 +87,12 @@ private fun QuoteCard(q: Quote) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
-        )
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
         Column(Modifier.padding(16.dp)) {
-            Text(
-                q.text,
-                style = MaterialTheme.typography.bodyLarge,
-                fontWeight = FontWeight.Medium
-            )
+            Text(q.text, style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
             Spacer(Modifier.height(8.dp))
-            Text(
-                "- ${q.author}",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            Text("- ${q.author}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
