@@ -62,6 +62,7 @@ fun HabitHustle(
                                 MaterialTheme.typography.bodyMedium.copy(textDecoration = TextDecoration.LineThrough)
                             else MaterialTheme.typography.bodyMedium
                         )
+                        TextButton(onClick = { viewModel.removeHabit(habit) }) { Text("Delete")}
                     }
                 }
             }

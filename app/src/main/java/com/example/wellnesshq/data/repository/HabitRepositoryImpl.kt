@@ -42,4 +42,8 @@ class HabitRepositoryImpl @Inject constructor(
     override suspend fun updateHabit(habit: Habit) {
         dao.update(habit.toEntity())
     }
+
+    override suspend fun deleteHabit(habit: Habit) {
+        dao.delete(habit.toEntity())
+    }
 }

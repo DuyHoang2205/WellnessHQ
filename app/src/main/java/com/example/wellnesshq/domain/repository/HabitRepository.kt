@@ -6,4 +6,5 @@ interface HabitRepository {
     suspend fun getHabitsByDate(date: String): List<Habit>
     suspend fun addHabit(habit: Habit)
     suspend fun updateHabit(habit: Habit)
+    suspend fun deleteHabit(habit: Habit)
 }

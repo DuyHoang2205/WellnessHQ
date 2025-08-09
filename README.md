@@ -1,1 +1,33 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/KwvNfWel)
+# WellnessHQ
+
+Jetpack Compose wellness tracker with habits, moods, quotes, and location.
+
+## Tech
+- Kotlin, Compose, Navigation
+- Room (SQLite), Retrofit (ZenQuotes API)
+- Clean Architecture (data/domain/presentation)
+- Hilt DI
+
+## Features
+- Habit Hustle: add/toggle/delete daily habits, auto-fallback defaults
+- Mood-o-Matic: emoji mood logging + notes, daily list
+- PepTalk Central: fetch motivational quotes (offline fallback)
+- GeoSense: last known location display
+
+## Build
+- Android Studio Ladybug+ | Kotlin 1.9
+- Min SDK 24, Target 35
+
+## Run
+1. Open in Android Studio
+2. Sync Gradle, then Run on device/emulator
+
+## Modules
+- `data/` DAOs, Entities, Repositories, Retrofit API
+- `domain/` Models, Repository interfaces, UseCases
+- `presentation/` Compose screens + ViewModels
+- `di/` Hilt modules
+
+## Notes
+- Hilt entry points: `WellnessHQApplication` (`@HiltAndroidApp`) and `MainActivity` (`@AndroidEntryPoint`)
+- Room schema export disabled for simplicity.

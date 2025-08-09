@@ -77,7 +77,8 @@ fun PepTalkCentral(
             }
 
             Spacer(Modifier.height(24.dp))
-            MemeCardButton("📍 Go to GeoSense") { navController.navigate("geo") }
+            MemeCardButton("📍 Go to GeoSense") { navController.navigate(com.example.wellnesshq.presentation.navigation.Screen.Geo.route){}
+            }
         }
     }
 }

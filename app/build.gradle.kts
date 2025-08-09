@@ -95,5 +95,9 @@ dependencies {
     androidTestImplementation(libs.ui.test.junit4)
 
     // Debug-only
-    debugImplementation(libs.ui.test.manifest)
+    debugImplementation(libs.ui.test.manifest)    
+    constraints {
+        implementation("com.squareup:javapoet:1.13.0")
+    }
+
 }

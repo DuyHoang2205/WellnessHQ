@@ -35,6 +35,12 @@ class PepTalkCentralViewModel @Inject constructor(
                 _quotes.value = getQuotesUseCase()
             } catch (e: Exception) {
                 _error.value = e.message ?: "Something went wrong"
+                _quotes.value = listOf( // offline fallback
+                    Quote("Keep going. Everything you need will come at the perfect time.", "Unknown"),
+                    Quote("Small steps every day.", "Unknown"),
+                    Quote("You’ve got this.", "Coach Duy"),
+                    Quote("An apple a day keeps the doctor at bay", "Some random doctor")
+                )
             } finally {
                 _loading.value = false
             }
