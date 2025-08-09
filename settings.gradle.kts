@@ -1,12 +1,6 @@
 pluginManagement {
     repositories {
-        google {
-            content {
-                includeGroupByRegex("com\\.android.*")
-                includeGroupByRegex("com\\.google.*")
-                includeGroupByRegex("androidx.*")
-            }
-        }
+        google()
         mavenCentral()
         gradlePluginPortal()
     }
@@ -17,7 +11,11 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
     }
+    versionCatalogs {
+        create("hqlibs") {
+            from(files("gradle/libs.versions.toml"))
+        }
+    }
 }
-
-rootProject.name = "WellnessHQ"
+rootProject.name = "WellnessHQApplication"
 include(":app")

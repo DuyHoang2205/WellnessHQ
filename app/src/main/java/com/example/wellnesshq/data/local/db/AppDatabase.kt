@@ -7,12 +7,9 @@ import com.example.wellnesshq.data.local.dao.MoodDao
 import com.example.wellnesshq.data.local.entity.HabitEntity
 import com.example.wellnesshq.data.local.entity.MoodEntity
 
-@Database(
-    entities = [HabitEntity::class, MoodEntity::class],
-    version = 1,
-    exportSchema = false // no more warning
-)
+@Database(entities = [HabitEntity::class, MoodEntity::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun habitDao(): HabitDao
     abstract fun moodDao(): MoodDao
 }
+

@@ -1,98 +1,61 @@
 plugins {
-    alias(libs.plugins.androidApplication)
-    alias(libs.plugins.kotlinAndroid)
-    alias(libs.plugins.kotlinSerialization)
-    alias(libs.plugins.kotlinKapt)
-    alias(libs.plugins.hilt)
+    alias(hqlibs.plugins.androidApplication)
+    alias(hqlibs.plugins.kotlinAndroid)
+    alias(hqlibs.plugins.kotlinSerialization)
+    alias(hqlibs.plugins.kapt)
+    alias(hqlibs.plugins.hilt)
+    alias(hqlibs.plugins.kotlinCompose)
 }
 
 android {
     namespace = "com.example.wellnesshq"
     compileSdk = 35
-
-    defaultConfig {
-        applicationId = "com.example.wellnesshq"
-        minSdk = 24
-        targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    }
-
-    compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
-    }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-
+    defaultConfig { applicationId = "com.example.wellnesshq"; minSdk = 24; targetSdk = 35 }
+    compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true }
-    composeOptions { kotlinCompilerExtensionVersion = "1.5.6" }
 
-    // Export Room schemas to silence the warning and enable schema history
-    sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
+    buildToolsVersion = "35.0.0"
 }
-
-kapt {
-    correctErrorTypes = true
-    arguments {
-        arg("room.schemaLocation", "$projectDir/schemas")
-        arg("room.incremental", "true")
-    }
-}
-
 dependencies {
-    // Core & lifecycle
-    implementation(libs.androidxCoreKtx)
-    implementation(libs.androidxLifecycleRuntimeKtx)
-    implementation(libs.androidxActivityCompose)
+    // Compose BOM
+    implementation(platform(hqlibs.compose.bom))
+    implementation(hqlibs.compose.ui)
+    implementation(hqlibs.compose.ui.graphics)
+    implementation(hqlibs.compose.ui.tooling.preview)
+    implementation(hqlibs.compose.material3)
+    implementation(hqlibs.activity.compose)
+    implementation(hqlibs.compose.navigation)
 
-    // Compose (managed by BOM)
-    implementation(platform(libs.androidxComposeBom))
-    implementation(libs.androidxUi)
-    implementation(libs.androidxUiGraphics)
-    implementation(libs.androidxUiToolingPreview)
-    implementation(libs.androidxMaterial3)
-    // Icons (needed for ArrowBack etc.)
-    implementation("androidx.compose.material:material-icons-extended")
-
-    // Navigation
-    implementation(libs.androidxNavigationRuntimeKtx)
-    implementation(libs.androidxNavigationCompose)
+    // AndroidX core/runtime
+    implementation(hqlibs.core.ktx)
+    implementation(hqlibs.lifecycle.runtime.ktx)
 
     // Room
-    implementation(libs.androidxRoomRuntime)
-    implementation(libs.androidxRoomKtx)
-    kapt(libs.androidxRoomCompiler)
+    implementation(hqlibs.room.runtime)
+    implementation(hqlibs.room.ktx)
+    kapt(hqlibs.room.compiler)
 
     // Hilt
-    implementation("com.google.dagger:hilt-android:2.51")
-    kapt("com.google.dagger:hilt-android-compiler:2.51")
-    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+    implementation(hqlibs.hilt.android)
+    kapt(hqlibs.hilt.compiler)
+    implementation(hqlibs.hilt.navigation.compose)
 
-    // Networking & JSON
-    implementation(libs.serializationJson)
-    implementation(libs.retrofit2)
-    implementation(libs.retrofit2.kotlinx.serialization.converter.v080)
-    implementation(libs.okhttp3)
+    // Networking & serialization
+    implementation(hqlibs.retrofit)
+    implementation(hqlibs.okhttp)
+    implementation(hqlibs.kotlinx.serialization.json)
+    implementation(hqlibs.retrofit.kotlinx.serialization.converter)
 
-    // Location
-    implementation(libs.playServicesLocation)
+    // Play Services
+    implementation(hqlibs.play.services.location)
 
-    // Tests
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidxJunit)
-    androidTestImplementation(libs.androidx.espresso.core.v370)
-    androidTestImplementation(platform(libs.androidxComposeBom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
-    debugImplementation(libs.androidx.ui.test.manifest)
-
-    constraints {
-        implementation("com.squareup:javapoet:1.13.0")
-    }
-}
-
-configurations.all {
-    resolutionStrategy.force("com.squareup:javapoet:1.13.0")
+    // Test
+    testImplementation(hqlibs.junit)
+    androidTestImplementation(hqlibs.androidx.junit)
+    androidTestImplementation(hqlibs.espresso.core)
+    androidTestImplementation(platform(hqlibs.compose.bom))
+    androidTestImplementation(hqlibs.compose.ui.test.junit4)
+    debugImplementation(hqlibs.compose.ui.tooling)
+    debugImplementation(hqlibs.compose.ui.test.manifest)
 }
