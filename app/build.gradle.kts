@@ -27,39 +27,35 @@ android {
         jvmTarget = "17"
     }
 
-    buildFeatures {
-        compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.6"
+    buildFeatures { compose = true }
+    composeOptions { kotlinCompilerExtensionVersion = "1.5.6" }
+
+    // Export Room schemas to silence the warning and enable schema history
+    sourceSets["androidTest"].assets.srcDir("$projectDir/schemas")
+}
+
+kapt {
+    correctErrorTypes = true
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+        arg("room.incremental", "true")
     }
 }
 
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    kotlinOptions {
-        jvmTarget = "17"
-    }
-}
-
-configurations.all {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "org.jetbrains.kotlin" && requested.name.startsWith("kotlin-stdlib")) {
-            useVersion("1.9.21")
-        }
-    }
-}
 dependencies {
-    // Core & Lifecycle
+    // Core & lifecycle
     implementation(libs.androidxCoreKtx)
     implementation(libs.androidxLifecycleRuntimeKtx)
     implementation(libs.androidxActivityCompose)
 
-    // Compose UI
+    // Compose (managed by BOM)
     implementation(platform(libs.androidxComposeBom))
     implementation(libs.androidxUi)
     implementation(libs.androidxUiGraphics)
     implementation(libs.androidxUiToolingPreview)
     implementation(libs.androidxMaterial3)
+    // Icons (needed for ArrowBack etc.)
+    implementation("androidx.compose.material:material-icons-extended")
 
     // Navigation
     implementation(libs.androidxNavigationRuntimeKtx)
@@ -80,24 +76,23 @@ dependencies {
     implementation(libs.retrofit2)
     implementation(libs.retrofit2.kotlinx.serialization.converter.v080)
     implementation(libs.okhttp3)
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:1.9.21")
 
     // Location
     implementation(libs.playServicesLocation)
 
-    // Unit tests
+    // Tests
     testImplementation(libs.junit)
-
-    // Instrumented tests
     androidTestImplementation(libs.androidxJunit)
     androidTestImplementation(libs.androidx.espresso.core.v370)
     androidTestImplementation(platform(libs.androidxComposeBom))
-    androidTestImplementation(libs.ui.test.junit4)
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+    debugImplementation(libs.androidx.ui.test.manifest)
 
-    // Debug-only
-    debugImplementation(libs.ui.test.manifest)    
     constraints {
         implementation("com.squareup:javapoet:1.13.0")
     }
+}
 
+configurations.all {
+    resolutionStrategy.force("com.squareup:javapoet:1.13.0")
 }

@@ -31,10 +31,10 @@ androidxLifecycleRuntimeKtx   = { module = "androidx.lifecycle:lifecycle-runtime
 androidxActivityCompose       = { module = "androidx.activity:activity-compose",        version.ref = "activityCompose" }
 
 androidxComposeBom            = { module = "androidx.compose:compose-bom",             version.ref = "composeBom" }
-androidxUi                    = { module = "androidx.compose.ui:ui",                   version.ref = "composeCompiler" }
-androidxUiGraphics            = { module = "androidx.compose.ui:ui-graphics",           version.ref = "composeCompiler" }
-androidxUiToolingPreview      = { module = "androidx.compose.ui:ui-tooling-preview",    version.ref = "composeCompiler" }
-androidxMaterial3             = { module = "androidx.compose.material3:material3",      version = "1.1.1" }
+androidxUi              = { module = "androidx.compose.ui:ui" }
+androidxUiGraphics      = { module = "androidx.compose.ui:ui-graphics" }
+androidxUiToolingPreview= { module = "androidx.compose.ui:ui-tooling-preview" }
+androidxMaterial3       = { module = "androidx.compose.material3:material3" }
 
 androidxNavigationRuntimeKtx  = { module = "androidx.navigation:navigation-runtime-ktx", version.ref = "navigation" }
 androidxNavigationCompose     = { module = "androidx.navigation:navigation-compose",     version.ref = "navigation" }

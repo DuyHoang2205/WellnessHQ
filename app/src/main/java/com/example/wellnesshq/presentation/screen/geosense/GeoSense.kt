@@ -1,4 +1,3 @@
-// app/src/main/java/com/example/wellnesshq/presentation/screen/geosense/GeoSense.kt
 package com.example.wellnesshq.presentation.screen.geosense
 
 import android.annotation.SuppressLint
@@ -11,7 +10,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 
+
+
+@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("MissingPermission")
 @Composable
 fun GeoSense(
@@ -23,27 +27,44 @@ fun GeoSense(
 
     LaunchedEffect(Unit) { viewModel.fetchLocation() }
 
-    Column(
-        Modifier.fillMaxSize().padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text("📍 GeoSense", fontSize = 28.sp)
-        Spacer(Modifier.height(16.dp))
-
-        when {
-            loading -> {
-                Text("Fetching location...", fontSize = 16.sp)
-                Spacer(Modifier.height(8.dp))
-                CircularProgressIndicator()
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("📍 GeoSense") },
+                navigationIcon = {
+                    IconButton(onClick = { navController.navigateUp() }) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        }
+    ) { padding ->
+        Column(
+            Modifier
+                .padding(padding)
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            when {
+                loading -> {
+                    Text("Fetching location...", fontSize = 16.sp)
+                    Spacer(Modifier.height(8.dp))
+                    CircularProgressIndicator()
+                }
+                location != null -> {
+                    val loc = location!!
+                    Text("Latitude: %.5f".format(loc.latitude), fontSize = 18.sp)
+                    Text("Longitude: %.5f".format(loc.longitude), fontSize = 18.sp)
+                    Spacer(Modifier.height(12.dp))
+                    Text("Take a quick walk around!", fontSize = 16.sp)
+                }
+                else -> Text(
+                    "Location not available",
+                    fontSize = 16.sp,
+                    color = MaterialTheme.colorScheme.error
+                )
             }
-            location != null -> {
-                val loc = location!!
-                Text("Latitude: %.5f".format(loc.latitude), fontSize = 18.sp)
-                Text("Longitude: %.5f".format(loc.longitude), fontSize = 18.sp)
-                Spacer(Modifier.height(12.dp))
-                Text("Take a quick walk around!", fontSize = 16.sp)
-            }
-            else -> Text("Location not available", fontSize = 16.sp, color = MaterialTheme.colorScheme.error)
         }
     }
 }
