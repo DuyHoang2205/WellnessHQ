@@ -37,4 +37,7 @@ object UseCaseModule {
     // Quotes (constructor-injected already, but provided for symmetry)
     @Provides @Singleton
     fun provideGetQuotes(repo: QuoteRepository) = GetQuotesUseCase(repo)
+
+    @Provides @Singleton
+    fun provideDeleteMood(repo: MoodRepository) = DeleteMoodUseCase(repo)
 }

@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -132,7 +133,7 @@ fun MoodOMatic(
                 Text("No moods logged yet.", fontSize = 16.sp)
             } else {
                 LazyColumn {
-                    items(entries) { entry: MoodEntry ->
+                    items(entries) { entry ->
                         Card(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -142,15 +143,14 @@ fun MoodOMatic(
                                 modifier = Modifier.padding(16.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(entry.mood, fontSize = 24.sp)
+                                Text(text = entry.mood, fontSize = 24.sp)
                                 Spacer(Modifier.width(12.dp))
-                                Column {
-                                    Text(entry.note.ifBlank { "No note" }, fontSize = 16.sp)
-                                    Text(
-                                        entry.date,
-                                        fontSize = 12.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
+                                Column(Modifier.weight(1f)) {
+                                    Text(text = entry.note.ifBlank { "No note" })
+                                    Text(text = entry.date, style = MaterialTheme.typography.bodySmall)
+                                }
+                                IconButton(onClick = { viewModel.delete(entry.id) }) {
+                                    Icon(Icons.Filled.Delete, contentDescription = "Delete mood")
                                 }
                             }
                         }

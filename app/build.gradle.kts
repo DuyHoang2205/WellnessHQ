@@ -16,6 +16,11 @@ android {
     buildFeatures { compose = true }
 
     buildToolsVersion = "35.0.0"
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
 }
 configurations.all {
     exclude(group = "com.google.guava", module = "listenablefuture")

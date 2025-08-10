@@ -48,4 +48,7 @@ class MoodRepositoryImpl @Inject constructor(
             )
         }
     }
+    override suspend fun deleteMood(id: Int) {
+        dao.deleteById(id)
+    }
 }

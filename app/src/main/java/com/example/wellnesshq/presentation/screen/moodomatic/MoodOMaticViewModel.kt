@@ -6,6 +6,7 @@ import com.example.wellnesshq.domain.model.MoodEntry
 import com.example.wellnesshq.domain.usecase.AddMoodUseCase
 import com.example.wellnesshq.domain.usecase.GetAllMoodsUseCase
 import com.example.wellnesshq.domain.usecase.GetMoodsByDateUseCase
+import com.example.wellnesshq.domain.usecase.DeleteMoodUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,8 @@ import javax.inject.Inject
 class MoodOMaticViewModel @Inject constructor(
     private val getAllMoods: GetAllMoodsUseCase,
     private val getByDate: GetMoodsByDateUseCase,
-    private val addMood: AddMoodUseCase
+    private val addMood: AddMoodUseCase,
+    private val deleteMood: DeleteMoodUseCase
 ) : ViewModel() {
 
     private val _entries = MutableStateFlow<List<MoodEntry>>(emptyList())
@@ -36,8 +38,9 @@ class MoodOMaticViewModel @Inject constructor(
 
     private val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
+
     init {
-        loadAll()  // ✅ start by loading everything for the bubble + log
+        loadAll()  //  start by loading everything for the bubble + log
     }
 
     fun loadAll() {
@@ -101,6 +104,20 @@ class MoodOMaticViewModel @Inject constructor(
             } catch (e: Exception) {
                 _error.value = e.message
                 _success.value = false
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+    fun delete(id: Int) {
+        viewModelScope.launch {
+            _loading.value = true
+            _error.value = null
+            try {
+                deleteMood(id)
+                loadAll() // refresh list
+            } catch (e: Exception) {
+                _error.value = e.message
             } finally {
                 _loading.value = false
             }

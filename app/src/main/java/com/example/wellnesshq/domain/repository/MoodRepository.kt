@@ -6,4 +6,5 @@ interface MoodRepository {
     suspend fun insertMood(entry: MoodEntry)
     suspend fun getMoodsByDate(date: String): List<MoodEntry>
     suspend fun getAllMoods(): List<MoodEntry>
+    suspend fun deleteMood(id: Int)
 }
