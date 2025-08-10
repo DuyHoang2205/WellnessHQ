@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.wellnesshq.domain.model.MoodEntry
 import com.example.wellnesshq.domain.usecase.AddMoodUseCase
+import com.example.wellnesshq.domain.usecase.GetAllMoodsUseCase
 import com.example.wellnesshq.domain.usecase.GetMoodsByDateUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -16,7 +17,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class MoodOMaticViewModel @Inject constructor(
-    private val getAll: GetMoodsByDateUseCase,
+    private val getAllMoods: GetAllMoodsUseCase,
+    private val getByDate: GetMoodsByDateUseCase,
     private val addMood: AddMoodUseCase
 ) : ViewModel() {
 
@@ -35,15 +37,30 @@ class MoodOMaticViewModel @Inject constructor(
     private val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
 
     init {
-        load()
+        loadAll()  // ✅ start by loading everything for the bubble + log
     }
 
-    fun load() {
+    fun loadAll() {
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
             try {
-                _entries.value = getAll(formatter.format(Date()))
+                _entries.value = getAllMoods()
+            } catch (e: Exception) {
+                _error.value = e.message
+            } finally {
+                _loading.value = false
+            }
+        }
+    }
+
+    // Optional if you still need “today only”
+    fun loadToday() {
+        viewModelScope.launch {
+            _loading.value = true
+            _error.value = null
+            try {
+                _entries.value = getByDate(formatter.format(Date()))
             } catch (e: Exception) {
                 _error.value = e.message
             } finally {
@@ -53,14 +70,33 @@ class MoodOMaticViewModel @Inject constructor(
     }
 
     fun add(mood: String, note: String) {
-        val timestamp = formatter.format(Date())
+        val date = formatter.format(Date())
+
+        // ✅ Choose a stored ARGB color (as Long) for this emoji (no Compose dependency here)
+        val colorMap: Map<String, Long> = mapOf(
+            "😊" to 0xFF81C784, // green
+            "😔" to 0xFF90CAF9, // blue
+            "😡" to 0xFFE57373, // red
+            "😱" to 0xFFFFB74D, // orange
+            "🤗" to 0xFFBA68C8  // purple
+        ).mapValues { it.value.toLong() }
+
+        val color = colorMap[mood] ?: 0xFF9E9E9E.toLong() // default grey
+
         viewModelScope.launch {
             _loading.value = true
             _error.value = null
             _success.value = null
             try {
-                addMood(MoodEntry(mood = mood, note = note, date = timestamp))
-                load()
+                addMood(
+                    MoodEntry(
+                        mood = mood,
+                        note = note,
+                        date = date,
+                        color = color
+                    )
+                )
+                loadAll()
                 _success.value = true
             } catch (e: Exception) {
                 _error.value = e.message

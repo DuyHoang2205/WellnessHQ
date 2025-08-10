@@ -31,6 +31,7 @@ fun MoodOMatic(
     val loading by viewModel.loading.collectAsState()
     val error by viewModel.error.collectAsState()
     val success by viewModel.success.collectAsState()
+    val colors = entries.map { Color(it.color) }
 
     var selectedMood by remember { mutableStateOf<String?>(null) }
     var note by remember { mutableStateOf("") }

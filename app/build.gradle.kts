@@ -21,6 +21,8 @@ configurations.all {
     exclude(group = "com.google.guava", module = "listenablefuture")
 }
 dependencies {
+    implementation(hqlibs.androidx.core.splashscreen)
+
     // Compose BOM
     implementation(platform(hqlibs.compose.bom))
     implementation(hqlibs.compose.ui)
@@ -67,4 +69,7 @@ dependencies {
     androidTestImplementation(hqlibs.compose.ui.test.junit4)
     debugImplementation(hqlibs.compose.ui.tooling)
     debugImplementation(hqlibs.compose.ui.test.manifest)
+
+    implementation(hqlibs.material)
+    implementation("androidx.core:core-splashscreen:1.0.1")
 }

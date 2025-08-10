@@ -7,6 +7,5 @@ import androidx.room.PrimaryKey
 data class QuoteEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val text: String,
-    val author: String,
-    val savedAt: Long = System.currentTimeMillis()
+    val author: String
 )

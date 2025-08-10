@@ -12,37 +12,37 @@ import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient                         
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
+import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    @Provides
-    @Singleton
-    fun provideOkHttp(): OkHttpClient {
-        val logging = HttpLoggingInterceptor().apply {
-            level = HttpLoggingInterceptor.Level.BODY
-        }
-        return OkHttpClient.Builder()
-            .addInterceptor(logging)
-            .build()
+    @Provides @Singleton
+    fun provideJson(): Json = Json {
+        ignoreUnknownKeys = true
     }
+
+    @Provides @Singleton
+    fun provideOkHttp(): OkHttpClient = OkHttpClient.Builder()
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(20, TimeUnit.SECONDS)
+        .build()
 
     @OptIn(ExperimentalSerializationApi::class)
-    @Provides
-    @Singleton
-    fun provideRetrofit(client: OkHttpClient): Retrofit {
-        val json = Json { ignoreUnknownKeys = true; isLenient = true }
+    @Provides @Singleton
+    fun provideRetrofit(json: Json, client: OkHttpClient): Retrofit {
+        val contentType = "application/json".toMediaType()
         return Retrofit.Builder()
-            .baseUrl("https://zenquotes.io/")  // root with trailing slash
+            // OPTION A (recommended): base includes /api/, endpoint is "random"
+            .baseUrl("https://zenquotes.io/api/")
+            .addConverterFactory(json.asConverterFactory(contentType))
             .client(client)
-            .addConverterFactory(json.asConverterFactory("application/json".toMediaType()))
             .build()
     }
 
-    @Provides
-    @Singleton
+    @Provides @Singleton
     fun provideQuoteApi(retrofit: Retrofit): QuoteApi =
         retrofit.create(QuoteApi::class.java)
 }

@@ -16,18 +16,13 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
-    @Provides
-    @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
-        Room.databaseBuilder(
-            context,
-            AppDatabase::class.java,
-            "wellnesshq_db"
-        ).build()
+    @Provides @Singleton
+    fun provideDatabase(
+        @ApplicationContext context: Context
+    ): AppDatabase =
+        Room.databaseBuilder(context, AppDatabase::class.java, "wellness.db").build()
 
-    @Provides
-    fun provideMoodDao(db: AppDatabase): MoodDao = db.moodDao()
-
-    @Provides
-    fun provideHabitDao(db: AppDatabase): HabitDao = db.habitDao()
+    @Provides fun provideHabitDao(db: AppDatabase) = db.habitDao()
+    @Provides fun provideMoodDao(db: AppDatabase) = db.moodDao()
+    @Provides fun provideQuoteDao(db: AppDatabase) = db.quoteDao()
 }

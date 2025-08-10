@@ -16,7 +16,9 @@ class MoodRepositoryImpl @Inject constructor(
                 id = entry.id,
                 mood = entry.mood,
                 note = entry.note,
-                date = entry.date
+                date = entry.date,
+                color = entry.color,
+                timestamp = entry.timestamp
             )
         )
     }
@@ -27,7 +29,22 @@ class MoodRepositoryImpl @Inject constructor(
                 id = it.id,
                 mood = it.mood,
                 note = it.note,
-                date = it.date
+                date = it.date,
+                color = it.color,
+                timestamp = it.timestamp
+            )
+        }
+    }
+
+    override suspend fun getAllMoods(): List<MoodEntry> {
+        return dao.getAllMoods().map {
+            MoodEntry(
+                id = it.id,
+                mood = it.mood,
+                note = it.note,
+                date = it.date,
+                color = it.color,
+                timestamp = it.timestamp
             )
         }
     }
