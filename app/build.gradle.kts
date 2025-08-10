@@ -39,8 +39,8 @@ dependencies {
     // Room
     implementation(hqlibs.room.runtime)
     implementation(hqlibs.room.ktx)
-    implementation(libs.androidx.compiler)
-    implementation(libs.androidx.constraintlayout)
+    implementation(hqlibs.androidx.compiler)
+    implementation(hqlibs.androidx.constraintlayout)
     kapt(hqlibs.room.compiler)
 
     // Hilt
@@ -72,4 +72,5 @@ dependencies {
 
     implementation(hqlibs.material)
     implementation("androidx.core:core-splashscreen:1.0.1")
+//    implementation(hqlibs.androidx.material.pull.refresh)
 }
