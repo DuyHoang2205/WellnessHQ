@@ -1,16 +1,19 @@
 package com.example.wellnesshq.presentation.screen.moodomatic
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -51,6 +54,34 @@ fun MoodOMatic(
                 .fillMaxSize()
                 .padding(24.dp)
         ) {
+            Spacer(Modifier.height(12.dp))
+            if (entries.isNotEmpty()) {
+                val colorMap = mapOf(
+                    "😊" to Color(0xFF81C784), // happy → green
+                    "😔" to Color(0xFF90CAF9), // sad → blue
+                    "😡" to Color(0xFFE57373), // angry → red
+                    "😱" to Color(0xFFFFB74D), // anxious → orange
+                    "🤗" to Color(0xFFBA68C8)  // calm/affection → purple
+                )
+                val colors = entries.map { colorMap[it.mood] ?: MaterialTheme.colorScheme.primary }
+                // simple average mix
+                val mixed = colors.fold(Color.Transparent) { acc, c ->
+                    if (acc == Color.Transparent) c else Color(
+                        red = ((acc.red + c.red) / 2f),
+                        green = ((acc.green + c.green) / 2f),
+                        blue = ((acc.blue + c.blue) / 2f),
+                        alpha = 1f
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .size(120.dp)
+                        .clip(CircleShape)
+                        .background(mixed)
+                        .align(Alignment.CenterHorizontally)
+                )
+                Spacer(Modifier.height(16.dp))
+            }
             if (loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             if (error != null) { Text("Error: $error", color = MaterialTheme.colorScheme.error); Spacer(Modifier.height(8.dp)) }
             if (success == true) { Text("✅ Mood logged!", color = Color(0xFF4CAF50)); Spacer(Modifier.height(8.dp)) }

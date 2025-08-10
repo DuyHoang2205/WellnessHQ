@@ -7,7 +7,8 @@ import androidx.room.PrimaryKey
 data class MoodEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val mood: String,
-    val note: String,
+    val note: String = "",
     val date: String,
+    val color: Long,
     val timestamp: Long = System.currentTimeMillis()
 )

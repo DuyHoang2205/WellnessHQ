@@ -17,6 +17,9 @@ android {
 
     buildToolsVersion = "35.0.0"
 }
+configurations.all {
+    exclude(group = "com.google.guava", module = "listenablefuture")
+}
 dependencies {
     // Compose BOM
     implementation(platform(hqlibs.compose.bom))
@@ -34,6 +37,8 @@ dependencies {
     // Room
     implementation(hqlibs.room.runtime)
     implementation(hqlibs.room.ktx)
+    implementation(libs.androidx.compiler)
+    implementation(libs.androidx.constraintlayout)
     kapt(hqlibs.room.compiler)
 
     // Hilt
@@ -44,11 +49,15 @@ dependencies {
     // Networking & serialization
     implementation(hqlibs.retrofit)
     implementation(hqlibs.okhttp)
+    implementation(hqlibs.okhttp.logging)
     implementation(hqlibs.kotlinx.serialization.json)
     implementation(hqlibs.retrofit.kotlinx.serialization.converter)
 
     // Play Services
     implementation(hqlibs.play.services.location)
+    implementation(hqlibs.play.services.maps)
+    implementation(hqlibs.maps.compose)
+    implementation("com.google.android.gms:play-services-maps:19.2.0")
 
     // Test
     testImplementation(hqlibs.junit)
